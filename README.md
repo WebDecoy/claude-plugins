@@ -125,3 +125,21 @@ minimum for the campaign.
 ## License
 
 MIT
+
+## Discover WebDecoy in cloud registries
+
+Search for WebDecoy in AWS Agent Registry public discovery, or use its public identifier `urn:air:webdecoy.com:webdecoy:mcp`. Connecting to the hosted server requires WebDecoy authorization.
+
+For Google Cloud, a registry editor can register WebDecoy inside their governance project. The [tool specification](registry/google-cloud-tools.json) contains the input schemas and descriptions for the 14 hosted tools. From the root of this repository, set `PROJECT_ID` and `REGION` to your governance project and registry location, then run:
+
+```sh
+gcloud agent-registry services create webdecoy \
+  --project="${PROJECT_ID:?Set your governance project ID}" \
+  --location="${REGION:?Set your registry region}" \
+  --display-name=WebDecoy \
+  --mcp-server-spec-type=tool-spec \
+  --mcp-server-spec-content=registry/google-cloud-tools.json \
+  --interfaces=url=https://mcp.webdecoy.com/mcp,protocolBinding=jsonrpc
+```
+
+Open the MCP servers tab in that project's registry and verify the endpoint and tool names. Each user still authorizes WebDecoy for the sites they can access. See [Google Cloud's registration guide](https://docs.cloud.google.com/agent-registry/register-mcp-servers) for permissions and setup.
