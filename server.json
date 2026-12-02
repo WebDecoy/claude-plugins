@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.WebDecoy/webdecoy",
+  "title": "WebDecoy",
+  "description": "Install bot detection, verify site reporting, and investigate crawler traffic on authorized sites.",
+  "version": "1.0.0",
+  "websiteUrl": "https://webdecoy.com/integrations/",
+  "repository": {"url": "https://github.com/WebDecoy/claude-plugins", "source": "github"},
+  "remotes": [{"type": "streamable-http", "url": "https://mcp.webdecoy.com/mcp"}]
+}
