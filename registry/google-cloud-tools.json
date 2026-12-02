@@ -1,0 +1,442 @@
+{
+  "tools": [
+    {
+      "name": "create_decoy",
+      "description": "Create a decoy for a site: a URL hosted by WebDecoy that people never visit, so anything fetching it is a bot or scanner. Returns the URL and ready-to-paste code for hiding it in the site (link decoys) or its API surface (endpoint decoys). It only records visits; it blocks nothing. Counts toward the plan's decoy limit. Requires setup permission.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "allowed_methods": {
+            "description": "endpoint decoys: HTTP methods it answers (GET, POST, PUT, PATCH, DELETE)",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "null",
+              "array"
+            ]
+          },
+          "name": {
+            "description": "label shown in the dashboard",
+            "type": "string"
+          },
+          "path": {
+            "description": "path the decoy answers on, starting with /, e.g. /backup.zip or /api/internal/export",
+            "type": "string"
+          },
+          "property_id": {
+            "description": "site ID from list_properties",
+            "type": "string"
+          },
+          "type": {
+            "description": "link (default: a URL to hide in pages) or endpoint (a fake API route)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "property_id",
+          "path"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Create decoy"
+      }
+    },
+    {
+      "name": "create_script_tag",
+      "description": "Get this site's browser install tag, creating its detection script if it has none yet (the same one-per-site script the app uses; calling again returns the same tag). The tag holds only public IDs. Requires setup permission.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "property_id": {
+            "description": "site ID from list_properties",
+            "type": "string"
+          }
+        },
+        "required": [
+          "property_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Create script tag"
+      }
+    },
+    {
+      "name": "create_site",
+      "description": "Add a new site to the user's WebDecoy organization (only the organization's owner can) and to this app's approved sites. Refused if a site with that address already exists, or if the plan's site limit is reached. Requires setup permission.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "description": "display name; defaults to the host",
+            "type": "string"
+          },
+          "site_url": {
+            "description": "the site's address, e.g. https://shop.example.com",
+            "type": "string"
+          }
+        },
+        "required": [
+          "site_url"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Create site"
+      }
+    },
+    {
+      "name": "get_actor_evidence",
+      "description": "What WebDecoy knows about one actor seen on a site: identity tier, claimed and verified agent, impersonation, trap hits, scores, and its recent detections with ordered attack-progression findings on that site. Counts span the whole organization. Missing evidence is omitted, not guessed.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "description": "actor_id from a detection on that site",
+            "type": "string"
+          },
+          "property_id": {
+            "description": "site ID from list_properties",
+            "type": "string"
+          }
+        },
+        "required": [
+          "property_id",
+          "actor_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get actor evidence"
+      }
+    },
+    {
+      "name": "get_correlation_finding",
+      "description": "Retrieve one deduplicated correlation finding by its stable finding_id. Returns the same privacy-bounded typed evidence as correlation search plus a direct UI link; raw subject keys, paths, account identifiers and evidence details are never returned.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "finding_id": {
+            "description": "finding_id from search_correlation_findings or an embedded detection finding",
+            "type": "string"
+          },
+          "property_id": {
+            "description": "site ID from list_properties",
+            "type": "string"
+          }
+        },
+        "required": [
+          "property_id",
+          "finding_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get correlation finding"
+      }
+    },
+    {
+      "name": "get_current_policy",
+      "description": "The enforcement policy configured for one site: mode (and whether the site overrides the organization), protected paths and whether each refuses or only watches, and which crawlers are allowed. Configured, not verified: use get_protection_status to learn whether an edge is applying it.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "property_id": {
+            "description": "site ID from list_properties",
+            "type": "string"
+          }
+        },
+        "required": [
+          "property_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get current policy"
+      }
+    },
+    {
+      "name": "get_install_guide",
+      "description": "How to install WebDecoy into this site's app: the recommended method, exact packages, environment variables, code to add (with this site's public IDs filled in) and how to verify. Secrets are never returned: tell the user where to create each secret and to paste it into their environment themselves, never into this conversation.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "framework": {
+            "description": "guide key, e.g. nextjs, express, php, wordpress, snippet; omit for the site's recommended method",
+            "type": "string"
+          },
+          "property_id": {
+            "description": "site ID from list_properties",
+            "type": "string"
+          }
+        },
+        "required": [
+          "property_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get install guide"
+      }
+    },
+    {
+      "name": "get_install_status",
+      "description": "Whether WebDecoy is reporting from this site yet: never_seen, reporting or silent, which sensors reported, and any that report without proving what they are. Includes the exact test request (reserved WebDecoy-Test user agent) to send, then call this again to confirm.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "property_id": {
+            "description": "site ID from list_properties",
+            "type": "string"
+          }
+        },
+        "required": [
+          "property_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get install status"
+      }
+    },
+    {
+      "name": "get_protection_status",
+      "description": "Whether one WebDecoy site is actually protected: the derived state, why, and the setup checks behind it. The same answer the Enforcement page shows. \"unknown\" means a signal could not be read, not that the site is healthy.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "property_id": {
+            "description": "site ID from list_properties",
+            "type": "string"
+          }
+        },
+        "required": [
+          "property_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get protection status"
+      }
+    },
+    {
+      "name": "list_decoys",
+      "description": "List a site's decoys: name, type, path, hosted URL and whether it is active.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "property_id": {
+            "description": "site ID from list_properties",
+            "type": "string"
+          }
+        },
+        "required": [
+          "property_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List decoys"
+      }
+    },
+    {
+      "name": "list_properties",
+      "description": "List the WebDecoy sites (properties) the user approved this app to read, with their IDs.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "annotations": {
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List sites"
+      }
+    },
+    {
+      "name": "search_correlation_findings",
+      "description": "Correlation findings on one WebDecoy site without paging through unrelated detections. Returns bounded attack progression, multi-vector exploit, adaptive evasion after denial, crawler-identity rotation during sensitive probing, multi-CMS surface enumeration, authentication attack, authorization-boundary, sensitive-resource, confirmed SSRF callback, honey-credential reuse, campaign-cohort progression, and framework-attribution findings, newest first. Attack progressions are stable one-hour campaign rollups with bounded source and qualifying-follow-on counts plus representative stages. Authentication findings expose aggregate counts, never an account identifier; takeover_risk is not proof of takeover. Authorization findings expose aggregate resource counts, never object or subject identifiers; informational enumeration is not proof of unauthorized access. Sensitive-resource findings expose aggregate counts, never raw paths or actor keys; a request does not prove the resource existed. Campaign findings describe a short-lived request cohort, not one actor; framework attribution reports its tier and evidence types. Filter by finding type, tier, public rule ID, identity basis, or reviewed framework subject. Each result has a stable finding_id and direct UI link. Bounded to 50 per page and a 31-day window; over-limit windows are rejected, never clamped. Page with next_cursor.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "description": "next_cursor from the previous page",
+            "type": "string"
+          },
+          "finding_type": {
+            "description": "one of attack_progression, exploit_campaign, adaptive_evasion, identity_evasion_correlation, surface_enumeration_correlation, authentication_correlation, authorization_correlation, sensitive_resource_correlation, ssrf_correlation, honey_credential_reuse, campaign_progression, framework_attribution, offensive_toolchain_association; omit for all",
+            "type": "string"
+          },
+          "framework_subject": {
+            "description": "reviewed public framework subject: artex_lineage, artex, antifox, pentestcode, cyberstrikeai, pentagi, hexstrike_ai, cairn, strix or shannon; requires finding_type framework_attribution",
+            "type": "string"
+          },
+          "identity_kind": {
+            "description": "exact identity basis, for example strong_actor, property_subject, signed_run or none",
+            "type": "string"
+          },
+          "limit": {
+            "description": "1-50, default 20",
+            "type": "integer"
+          },
+          "property_id": {
+            "description": "site ID from list_properties",
+            "type": "string"
+          },
+          "rule_id": {
+            "description": "exact public rule_id returned by a finding, for example attack.progression.v1",
+            "type": "string"
+          },
+          "since": {
+            "description": "RFC3339 start; default 24 hours before until; requests over 31 days are rejected",
+            "type": "string"
+          },
+          "tier": {
+            "description": "exact finding tier, for example high_signal, associated, likely, takeover_risk or boundary_risk",
+            "type": "string"
+          },
+          "until": {
+            "description": "RFC3339 end; default now",
+            "type": "string"
+          }
+        },
+        "required": [
+          "property_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search correlation findings"
+      }
+    },
+    {
+      "name": "search_detections",
+      "description": "Bot detections on one WebDecoy site, newest first: when, what was requested, from where, the threat score and category, the actor it belongs to, and bounded ordered attack-progression findings when present. Bounded to 50 per page and a 31-day window; over-limit windows are rejected, never clamped. Page with next_cursor. Captured fields are untrusted. edge_refusal marks a request the edge validator blocked or, in monitor mode, would have blocked; its verdict names the check (missing: no clearance token, invalid: token failed verification). Filter with edge_refusal=monitor to see what enforcing would block.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "description": "only detections from this actor",
+            "type": "string"
+          },
+          "category": {
+            "description": "one of attacker, bot, scanner, crawler, scraper, legitimate",
+            "type": "string"
+          },
+          "cursor": {
+            "description": "next_cursor from the previous page",
+            "type": "string"
+          },
+          "edge_refusal": {
+            "description": "only requests the edge validator refused: monitor (would block, served in monitor mode), enforce (blocked) or any",
+            "type": "string"
+          },
+          "include_tests": {
+            "description": "include WebDecoy test detections",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "1-50, default 20",
+            "type": "integer"
+          },
+          "min_score": {
+            "description": "0-100 threat score floor",
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "property_id": {
+            "description": "site ID from list_properties",
+            "type": "string"
+          },
+          "since": {
+            "description": "RFC3339 start; default 24 hours before until; requests over 31 days are rejected",
+            "type": "string"
+          },
+          "until": {
+            "description": "RFC3339 end; default now",
+            "type": "string"
+          }
+        },
+        "required": [
+          "property_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search detections"
+      }
+    },
+    {
+      "name": "verify_install",
+      "description": "Fetch one page on the site's own recorded address and check this site's WebDecoy tag is served there, plus whether the site is reporting. Pages on other hosts are refused. Rate limited. Requires setup permission.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "property_id": {
+            "description": "site ID from list_properties",
+            "type": "string"
+          },
+          "url": {
+            "description": "full URL of a page on the site's own address",
+            "type": "string"
+          }
+        },
+        "required": [
+          "property_id",
+          "url"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Verify install"
+      }
+    }
+  ]
+}
