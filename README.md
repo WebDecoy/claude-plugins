@@ -43,6 +43,38 @@ Settings, Apps and Connectors, **Create** (developer mode), and enter
 `https://mcp.webdecoy.com/mcp` as the server URL with OAuth authentication.
 Under the advanced OAuth settings, choose dynamic client registration.
 
+## VS Code with GitHub Copilot
+
+[Install WebDecoy in VS Code](https://vscode.dev/redirect/mcp/install?name=webdecoy&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.webdecoy.com%2Fmcp%22%7D). Review the remote server URL, connect, sign in to WebDecoy, and select the site you want Copilot to see. To configure it from the terminal instead:
+
+```sh
+code --add-mcp '{"name":"webdecoy","type":"http","url":"https://mcp.webdecoy.com/mcp"}'
+```
+
+## Cursor and Windsurf
+
+From the project you want to instrument, install the shared setup skill for your editor:
+
+```sh
+npx skills add https://github.com/WebDecoy/claude-plugins/tree/main/plugins/webdecoy/skills/install-webdecoy --skill install-webdecoy --agent cursor
+```
+
+For Windsurf, replace `cursor` with `windsurf`. In your editor's MCP settings, add the remote HTTP server `https://mcp.webdecoy.com/mcp` and complete WebDecoy sign-in. The skill supplies instructions. The connection grants access to the sites you select.
+
+## Verify your first event
+
+With your project open, ask:
+
+> Install WebDecoy on this site in monitor mode. Identify my stack, get the installation guide for the site I selected, and explain any credentials I need to set. After deployment, send the guide's test request and check whether WebDecoy received it.
+
+Use `get_install_status` for the same site before and after the test. If a request has not arrived, report that and check deployment, integration type and site configuration. A local WordPress install needs a cloud connection for its data to appear in the hosted MCP.
+
+Once the site is reporting, try these questions:
+
+- Which requests claimed to be Googlebot, and which identities could WebDecoy verify?
+- What evidence suggests a headless browser visited my site?
+- Which AI scrapers reached this site, and what would my current policy do?
+
 ## What the assistant can do
 
 | Tool | What it does |
