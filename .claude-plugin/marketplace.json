@@ -13,7 +13,7 @@
       "name": "webdecoy",
       "source": "./plugins/webdecoy",
       "description": "Audit any site or web app for bot and AI crawler exposure, install WebDecoy into your app, and ask about your sites' bot traffic and protection through WebDecoy's hosted MCP server.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "author": {
         "name": "WebDecoy",
         "url": "https://webdecoy.com"
