@@ -38,8 +38,9 @@ request. Record:
   lists it by name, and what that group does (blocked with `Disallow: /`,
   partly blocked, or allowed). A crawler not listed falls back to the `*`
   group: report it as "not named (follows `*`)".
-- Any site-wide policy worth reporting even though it is not scored: the `*`
-  group's rules and any `Content-Signal:` line.
+- Any site-wide policy: the `*` group's rules and any `Content-Signal:` line
+  (it states the site's choice on `search`, `ai-input` and `ai-train` for all
+  crawlers, and counts as a deliberate policy in step 5).
 - Whether a `Sitemap:` line is present.
 
 ## 2. Does the site refuse a fake crawler? (3 requests)
@@ -102,7 +103,7 @@ in.
 |---|---|
 | Visibility: bot detection or bot analytics visible (WebDecoy, a bot management cookie or challenge) | 40 (a CDN with no bot signal: 15, nothing: 0) |
 | Crawler identity: fake Googlebot and fake GPTBot both refused or challenged | 30 (only one refused: 15, neither: 0) |
-| AI crawler policy: robots.txt lists at least 4 of the crawlers above by name, with any Allow or Disallow | 15 (1 to 3 named: 8, none or no robots.txt: 0) |
+| AI crawler policy: robots.txt lists at least 4 of the crawlers above by name with any Allow or Disallow, or declares a `Content-Signal:` line (a deliberate site-wide AI policy) | 15 (1 to 3 named: 8, none or no robots.txt: 0) |
 | llms.txt present | 10 |
 | Sitemap declared in robots.txt | 5 |
 
