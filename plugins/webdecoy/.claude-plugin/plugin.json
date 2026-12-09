@@ -1,8 +1,8 @@
 {
   "name": "webdecoy",
   "displayName": "WebDecoy",
-  "description": "Install WebDecoy into your app and ask about your sites' bot traffic and protection, through WebDecoy's hosted MCP server.",
-  "version": "0.2.0",
+  "description": "Audit any site or web app for bot and AI crawler exposure, install WebDecoy into your app, and ask about your sites' bot traffic and protection through WebDecoy's hosted MCP server.",
+  "version": "0.3.0",
   "author": {
     "name": "WebDecoy",
     "url": "https://webdecoy.com"

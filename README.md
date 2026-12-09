@@ -9,6 +9,26 @@ Everything goes through WebDecoy's hosted MCP server at
 choose which sites each assistant may see. Review or disconnect an assistant
 any time in **Settings, Connected apps**.
 
+## Check a site or web app for bot exposure, no account needed
+
+The `bot-exposure` skill grades a website or web app from A to F in about a
+minute: which AI crawlers its robots.txt names, whether it refuses requests
+that falsely claim to be Googlebot or GPTBot, what bot detection is visible
+from outside, and llms.txt. It runs entirely on your machine with your
+assistant's own tools, sends at most five requests to the site, and sends
+nothing to WebDecoy.
+
+In Claude Code, after installing the plugin below, run
+`/webdecoy:bot-exposure https://example.com`. In any other assistant that supports
+skills:
+
+```sh
+npx skills add https://github.com/WebDecoy/claude-plugins/tree/main/plugins/webdecoy/skills/bot-exposure --skill bot-exposure
+```
+
+Then ask: "Check https://example.com for bot exposure."
+Only check sites and apps you run or have permission to test.
+
 ## Claude Code
 
 ```
@@ -20,7 +40,8 @@ Restart Claude Code, run `/mcp` and sign in to **webdecoy**. Then ask it to
 "install WebDecoy in this app", or run `/webdecoy:install`.
 
 The plugin adds the MCP server, an install skill that follows WebDecoy's own
-guide for your stack, and the `/webdecoy:install` command.
+guide for your stack, the `bot-exposure` skill, and the `/webdecoy:install` and
+`/webdecoy:bot-exposure` commands.
 
 ## Claude.ai and Claude Desktop
 
